@@ -1,14 +1,20 @@
-package com.loanbankingproject;
+package com.loanbankingsystem;
 
 //Achieved Encapsulation 
 public class Customer {
 
+	private String name;
 	private int age;
 	private double salary;
 	private int cibilScore;
 	private Address address; // Has-A-Relation Achieved
 
 	// Getters
+	public String getName()
+	{
+		return name;
+	}
+	
 	public int getAge() {
 		return age;
 	}
@@ -20,8 +26,17 @@ public class Customer {
 	public int getCibilScore() {
 		return cibilScore;
 	}
+	
+	public Address getAddress() {
+		return address;
+	}
 
 	// Setters
+	public void setName(String name)
+	{
+		this.name=name;
+	}
+	
 	public void setAge(int age) {
 		this.age = age;
 	}
@@ -32,10 +47,6 @@ public class Customer {
 
 	public void setCibilScore(int cibilScore) {
 		this.cibilScore = cibilScore;
-	}
-
-	public Address getAddress() {
-		return address;
 	}
 
 	public void setAddress(Address address) {

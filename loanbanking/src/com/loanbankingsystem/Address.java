@@ -1,4 +1,4 @@
-package com.loanbankingproject;
+package com.loanbankingsystem;
 
 //Achieved Encapsulation
 public class Address {

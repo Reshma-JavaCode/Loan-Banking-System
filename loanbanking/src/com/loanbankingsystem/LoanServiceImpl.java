@@ -1,8 +1,8 @@
-package com.loanbankingproject;
+package com.loanbankingsystem;
 
 import java.util.Scanner;
 
-public class LoanImp implements Loan {
+public class LoanServiceImpl implements Loan {
 
 	Scanner sc = new Scanner(System.in);
 
@@ -58,6 +58,10 @@ public class LoanImp implements Loan {
 
 		Customer customer = new Customer();
 
+		System.out.println("Enter Your Name:");
+		sc.nextLine(); // consume leftover newline if needed
+		customer.setName(sc.nextLine());
+		
 		System.out.println("Enter Your Age:");
 		customer.setAge(sc.nextInt());
 

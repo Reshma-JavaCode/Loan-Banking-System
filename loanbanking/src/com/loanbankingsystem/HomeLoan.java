@@ -1,18 +1,23 @@
-package com.loanbankingproject;
+package com.loanbankingsystem;
 
-public class PersonalLoan extends LoanImp {
+public class HomeLoan extends LoanServiceImpl {
+	
+	@Override
+	public double getRateOfInterest() {
+	    return 9.5;
+	}
 
 	public static void main(String[] args) {
 
-		System.out.println("**** Welcome to RMR Bank for Personal Loan ***");
-
-		PersonalLoan l = new PersonalLoan();
+		System.out.println("********Welcome to RMR Bank for Home Loan*******");
+		
+		Loan l = new HomeLoan();
 
 		if (l.validateCustomer()) {
 
 			Customer customer = l.getCustomerDetails();
 
-			if ((customer.getAge() > 20 && customer.getAge() <= 60) && (customer.getSalary() >= 50000)
+			if ((customer.getAge() > 18 && customer.getAge() <= 55) && (customer.getSalary() >= 30000)
 					&& (customer.getCibilScore() > 300 && customer.getCibilScore() <= 900)) {
 				System.out.println("Congratulations, You are Eligible for loan");
 
@@ -20,19 +25,16 @@ public class PersonalLoan extends LoanImp {
 
 				if (customer.getCibilScore() < 600)// 300-600
 				{
-					interest = interest + 3.5;
+					interest += 2.5;
 				} else if (customer.getCibilScore() < 700)// 600 -700
 				{
-					interest = interest + 2.5;
+					interest += 1.5;
 				} else if (customer.getCibilScore() < 750)// 700-750
 				{
-					interest = interest + 1.5;
-				} else// 750-900
-				{
-					interest = interest - 1.0;
-				}
+					interest += 1.0;
+				} 
 
-				System.out.println("Rate Of Interest is: " + interest);
+				System.out.println("Rate Of Interest is: " + interest + "%");
 
 				System.out.println("Please Enter your Address: ");
 				Address address = l.getCustomerAddress();
@@ -40,6 +42,7 @@ public class PersonalLoan extends LoanImp {
 
 				System.out.println("\n========== CUSTOMER DETAILS ==========");
 
+				System.out.println("Name : " + customer.getName());
 				System.out.println("Monthly Salary : " + customer.getSalary());
 				System.out.println("Age: " + customer.getAge());
 				System.out.println("CIBIL Score: " + customer.getCibilScore());

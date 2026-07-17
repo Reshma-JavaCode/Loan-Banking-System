@@ -1,16 +1,23 @@
-package com.loanbankingproject;
+package com.loanbankingsystem;
 
-public class GoldLoan extends LoanImp {
+public class PersonalLoan extends LoanServiceImpl {
 
+	@Override
+	public double getRateOfInterest() {
+	    return 11.5;
+	}
+	
 	public static void main(String[] args) {
 
-		System.out.println("********Welcome to RMR Bank for Gold Loan*******");
-		GoldLoan l = new GoldLoan();
+		System.out.println("**** Welcome to RMR Bank for Personal Loan ***");
+
+		PersonalLoan l = new PersonalLoan();
 
 		if (l.validateCustomer()) {
+
 			Customer customer = l.getCustomerDetails();
 
-			if ((customer.getAge() > 22 && customer.getAge() <= 75) && (customer.getSalary() >= 25000)
+			if ((customer.getAge() > 20 && customer.getAge() <= 60) && (customer.getSalary() >= 50000)
 					&& (customer.getCibilScore() > 300 && customer.getCibilScore() <= 900)) {
 				System.out.println("Congratulations, You are Eligible for loan");
 
@@ -18,17 +25,14 @@ public class GoldLoan extends LoanImp {
 
 				if (customer.getCibilScore() < 600)// 300-600
 				{
-					interest += 2;
+					interest = interest + 3.5;
 				} else if (customer.getCibilScore() < 700)// 600 -700
 				{
-					interest += 1.5;
+					interest = interest + 2.5;
 				} else if (customer.getCibilScore() < 750)// 700-750
 				{
-					interest += 1.0;
-				} else// 750-900
-				{
-					interest -= 1.0;
-				}
+					interest = interest + 1.5;
+				} 
 
 				System.out.println("Rate Of Interest is: " + interest);
 
@@ -38,6 +42,7 @@ public class GoldLoan extends LoanImp {
 
 				System.out.println("\n========== CUSTOMER DETAILS ==========");
 
+				System.out.println("Name : " + customer.getName());
 				System.out.println("Monthly Salary : " + customer.getSalary());
 				System.out.println("Age: " + customer.getAge());
 				System.out.println("CIBIL Score: " + customer.getCibilScore());
